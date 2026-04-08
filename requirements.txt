@@ -1,0 +1,26 @@
+# SentimentTube — Python dependencies
+# Install with: pip install -r requirements.txt
+#
+# NOTE: PyTorch is listed here as the default (includes CUDA builds).
+# For CPU-only (smaller download, faster install):
+#   pip install torch==2.3.0 --index-url https://download.pytorch.org/whl/cpu
+# then run: pip install -r requirements.txt --ignore-requires-python
+
+# ── Web framework ─────────────────────────────────────────────────────────
+Flask==3.0.3
+
+# ── Environment variable loading ──────────────────────────────────────────
+python-dotenv==1.0.1
+
+# ── HTTP client (YouTube API calls) ──────────────────────────────────────
+requests==2.31.0
+
+# ── HuggingFace ML stack ──────────────────────────────────────────────────
+transformers==4.40.1
+torch==2.3.0
+
+# ── PDF export ────────────────────────────────────────────────────────────
+fpdf2==2.7.9
+
+# ── Utilities ────────────────────────────────────────────────────────────
+numpy==1.26.4

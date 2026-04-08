@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.env
+.claude/
+
+# HuggingFace model cache (large downloads, not needed in repo)
+models/
+*.bin
+*.safetensors

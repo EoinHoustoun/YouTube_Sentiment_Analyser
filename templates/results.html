@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SentimentTube — Results</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- wordcloud2.js -->
+  <script src="https://cdn.jsdelivr.net/npm/wordcloud@1.2.2/src/wordcloud2.js"></script>
+</head>
+<body class="results-page">
+
+  <!-- ─── NAVBAR ──────────────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <span class="logo-icon">▶</span>
+        <span class="logo-text">SentimentTube</span>
+      </a>
+      <div class="nav-actions">
+        <button class="btn-outline" id="new-analysis-btn" onclick="window.location.href='/'">
+          ← New Analysis
+        </button>
+        <button class="btn-outline" id="export-csv-btn">↓ CSV</button>
+        <button class="btn-red" id="export-pdf-btn">↓ PDF Report</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── DEMO BANNER ─────────────────────────────────────────────────── -->
+  <div class="demo-bar" id="demo-bar" hidden>
+    <span class="demo-icon">⚡</span>
+    <strong>Demo Mode</strong> — showing pre-analysed data for Rick Astley's Never Gonna Give You Up.
+    <a href="/">Add your API key</a> to analyse real videos.
+  </div>
+
+  <!-- ─── MAIN CONTENT ─────────────────────────────────────────────────── -->
+  <main class="results-main" id="results-main">
+
+    <!-- ─── VIDEO HEADER ──────────────────────────────────────────────── -->
+    <section class="video-header card fade-in">
+      <img id="video-thumbnail" class="video-thumb" src="" alt="Video thumbnail" />
+      <div class="video-meta">
+        <span class="video-channel" id="video-channel">—</span>
+        <h1 class="video-title" id="video-title">Loading…</h1>
+        <div class="video-stats-row">
+          <div class="video-stat">
+            <span class="stat-icon">👁</span>
+            <span id="video-views">—</span>
+            <span class="stat-label">views</span>
+          </div>
+          <div class="video-stat">
+            <span class="stat-icon">👍</span>
+            <span id="video-likes">—</span>
+            <span class="stat-label">likes</span>
+          </div>
+          <div class="video-stat">
+            <span class="stat-icon">💬</span>
+            <span id="video-comments">—</span>
+            <span class="stat-label">comments</span>
+          </div>
+          <div class="video-stat">
+            <span class="stat-icon">🔬</span>
+            <span id="video-analyzed">—</span>
+            <span class="stat-label">analysed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SENTIMENT OVERVIEW ROW ───────────────────────────────────── -->
+    <section class="metrics-row fade-in">
+      <div class="metric-card positive">
+        <div class="metric-value" id="metric-positive">—</div>
+        <div class="metric-label">Positive</div>
+        <div class="metric-bar">
+          <div class="metric-bar-fill positive-fill" id="bar-positive" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="metric-card neutral">
+        <div class="metric-value" id="metric-neutral">—</div>
+        <div class="metric-label">Neutral</div>
+        <div class="metric-bar">
+          <div class="metric-bar-fill neutral-fill" id="bar-neutral" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="metric-card negative">
+        <div class="metric-value" id="metric-negative">—</div>
+        <div class="metric-label">Negative</div>
+        <div class="metric-bar">
+          <div class="metric-bar-fill negative-fill" id="bar-negative" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="metric-card health">
+        <div class="health-score-wrap">
+          <svg class="health-svg" id="health-gauge-svg" viewBox="0 0 200 115">
+            <!-- Background arc -->
+            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#2a2a2a" stroke-width="14" stroke-linecap="round"/>
+            <!-- Score arc -->
+            <path id="health-arc" fill="none" stroke="#00d084" stroke-width="14" stroke-linecap="round"/>
+          </svg>
+          <div class="health-overlay">
+            <div class="health-number" id="health-score">—</div>
+            <div class="health-label-text" id="health-label">—</div>
+          </div>
+        </div>
+        <div class="metric-label">Engagement Health</div>
+      </div>
+    </section>
+
+    <!-- ─── CHARTS ROW 1 ─────────────────────────────────────────────── -->
+    <section class="charts-row fade-in">
+      <div class="chart-card" style="flex:1;min-width:280px">
+        <h2 class="card-title">Sentiment Breakdown</h2>
+        <div class="chart-wrap" style="max-width:340px;margin:0 auto">
+          <canvas id="sentiment-donut"></canvas>
+        </div>
+      </div>
+      <div class="chart-card" style="flex:2;min-width:320px">
+        <h2 class="card-title">Emotion Breakdown</h2>
+        <div class="chart-wrap">
+          <canvas id="emotion-bar"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TIMELINE CHART ───────────────────────────────────────────── -->
+    <section class="chart-card wide-card fade-in">
+      <h2 class="card-title">Comment Volume Over Time</h2>
+      <div class="chart-wrap" style="height:220px">
+        <canvas id="timeline-chart"></canvas>
+      </div>
+    </section>
+
+    <!-- ─── TOP COMMENTS ─────────────────────────────────────────────── -->
+    <section class="card fade-in comments-section">
+      <div class="card-header">
+        <h2 class="card-title">Top Comments</h2>
+        <div class="tab-group">
+          <button class="tab active" data-tab="positive">😊 Most Positive</button>
+          <button class="tab" data-tab="negative">😠 Most Negative</button>
+          <button class="tab" data-tab="controversial">🔥 Controversial</button>
+        </div>
+      </div>
+      <div id="comments-positive" class="comments-list tab-content active"></div>
+      <div id="comments-negative" class="comments-list tab-content"></div>
+      <div id="comments-controversial" class="comments-list tab-content"></div>
+    </section>
+
+    <!-- ─── WORD CLOUD ───────────────────────────────────────────────── -->
+    <section class="card wide-card fade-in">
+      <div class="card-header">
+        <h2 class="card-title">Word Cloud</h2>
+        <div class="tab-group">
+          <button class="wc-tab active" data-wc="positive">Positive Words</button>
+          <button class="wc-tab" data-wc="negative">Negative Words</button>
+        </div>
+      </div>
+      <div class="wordcloud-container">
+        <canvas id="wc-positive" class="wordcloud-canvas"></canvas>
+        <canvas id="wc-negative" class="wordcloud-canvas" hidden></canvas>
+        <p id="wc-empty" class="wc-empty" hidden>Not enough word data to display.</p>
+      </div>
+    </section>
+
+    <!-- ─── EXPORT ROW ───────────────────────────────────────────────── -->
+    <section class="export-row fade-in">
+      <div class="export-card">
+        <div class="export-icon">📄</div>
+        <div>
+          <h3>CSV Export</h3>
+          <p>Full comment data with per-comment sentiment scores. Opens in Excel.</p>
+        </div>
+        <button class="btn-outline export-btn" id="export-csv-btn2">Download CSV</button>
+      </div>
+      <div class="export-card">
+        <div class="export-icon">📑</div>
+        <div>
+          <h3>PDF Report</h3>
+          <p>A polished multi-page report you can share with clients or teams.</p>
+        </div>
+        <button class="btn-red export-btn" id="export-pdf-btn2">Download PDF</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── FOOTER ───────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-icon">▶</span>
+        <span class="logo-text">SentimentTube</span>
+      </div>
+      <p class="footer-copy">© 2024 SentimentTube · Not affiliated with YouTube or Google</p>
+      <div class="powered-badge">
+        <span class="badge-dot"></span>
+        Powered by AI
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/wordcloud.js"></script>
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

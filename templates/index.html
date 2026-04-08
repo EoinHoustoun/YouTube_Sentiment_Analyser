@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SentimentTube — YouTube Comment Analyser</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body class="index-page">
+
+  <!-- ─── NAVBAR ──────────────────────────────────────────────────────── -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="logo-icon">▶</span>
+        <span class="logo-text">SentimentTube</span>
+      </div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Powered by AI · HuggingFace Transformers
+      </div>
+
+      <h1 class="hero-title">
+        Understand your<br/>
+        <span class="red-gradient">audience's feelings</span>
+      </h1>
+      <p class="hero-sub">
+        Paste any YouTube URL and get an instant, visual breakdown of comment
+        sentiment — positive, negative, neutral — powered by state-of-the-art
+        language models.
+      </p>
+
+      <!-- ─── MAIN INPUT FORM ──────────────────────────────────────────── -->
+      <form id="analyze-form" class="analyze-form" autocomplete="off">
+        <div class="input-wrap">
+          <span class="input-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </span>
+          <input
+            id="url-input"
+            type="text"
+            class="url-input"
+            placeholder="Paste a YouTube URL — e.g. https://youtube.com/watch?v=..."
+            aria-label="YouTube video URL"
+          />
+          <button type="submit" class="btn-analyse" id="analyze-btn">
+            <span class="btn-text">Analyse</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+        <p class="input-hint">
+          Works with standard watch links, Shorts, and youtu.be links
+        </p>
+      </form>
+
+      {% if demo_mode %}
+      <div class="demo-banner">
+        <span class="demo-icon">⚡</span>
+        <span>No API key detected — running in <strong>Demo Mode</strong>.
+          <a href="#" id="load-demo-btn">Click here to preview</a> or
+          <a href="#how-it-works">add your API key</a> to analyse real videos.
+        </span>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- ─── FEATURE CARDS ────────────────────────────────────────────────── -->
+  <section class="features" id="features">
+    <div class="section-inner">
+      <h2 class="section-title">Everything you need to understand your audience</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Sentiment Analysis</h3>
+          <p>AI-powered positive / negative / neutral classification of every comment using RoBERTa trained on 124M tweets.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧠</div>
+          <h3>Emotion Detection</h3>
+          <p>Go beyond positive/negative — detect joy, anger, surprise, sadness, disgust, and fear in your audience.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Rich Visualisations</h3>
+          <p>Donut charts, emotion bars, comment timelines, and word clouds — all rendered in a Bloomberg-grade dark dashboard.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏥</div>
+          <h3>Engagement Health Score</h3>
+          <p>A single 0–100 score summarising overall community health — from Thriving to Toxic — at a glance.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💬</div>
+          <h3>Top Comments</h3>
+          <p>Surface the most positive, most negative, and most controversial comments with full sentiment breakdowns.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📥</div>
+          <h3>Export Reports</h3>
+          <p>Download the full analysis as a PDF report or structured CSV for further processing in Excel or Python.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── HOW IT WORKS ─────────────────────────────────────────────────── -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-inner">
+      <h2 class="section-title">How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">01</div>
+          <h3>Paste a URL</h3>
+          <p>Drop any YouTube video link into the search bar above.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <h3>We fetch comments</h3>
+          <p>Up to 200 comments are pulled via the YouTube Data API v3.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <h3>AI analyses sentiment</h3>
+          <p>Every comment runs through two transformer models on-device.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-number">04</div>
+          <h3>Explore the dashboard</h3>
+          <p>Instant charts, scores, and exportable reports ready to share.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ───────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-icon">▶</span>
+        <span class="logo-text">SentimentTube</span>
+      </div>
+      <p class="footer-copy">© 2024 SentimentTube · Not affiliated with YouTube or Google</p>
+      <div class="powered-badge">
+        <span class="badge-dot"></span>
+        Powered by AI
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── LOADING OVERLAY ──────────────────────────────────────────────── -->
+  <div class="loading-overlay" id="loading-overlay" hidden>
+    <div class="loading-card">
+      <div class="loader-ring">
+        <div></div><div></div><div></div><div></div>
+      </div>
+      <p class="loading-step" id="loading-step">Fetching video info…</p>
+      <div class="loading-progress-bar">
+        <div class="loading-progress-fill" id="loading-progress-fill"></div>
+      </div>
+      <p class="loading-sub">This may take 30–90 seconds while AI models run</p>
+    </div>
+  </div>
+
+  <!-- ─── ERROR TOAST ──────────────────────────────────────────────────── -->
+  <div class="toast toast-error" id="error-toast" hidden>
+    <span class="toast-icon">⚠</span>
+    <span id="error-message">Something went wrong.</span>
+    <button class="toast-close" onclick="document.getElementById('error-toast').hidden=true">✕</button>
+  </div>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
